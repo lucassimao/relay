@@ -38,3 +38,38 @@ reviews it before any M1 coding.
 
 **Resume point:** continue M0 — project tooling and/or design doc v0 draft,
 whichever Lucas prefers to tackle first.
+
+---
+
+## 2026-07-13 — Session 2: M0 completed, M1 opened
+
+**Done:** M0 finished end to end. Lucas set up vitest (debugging ESM/CJS
+classification — learned how Node/tsc decide module type via `type` field),
+oxlint/oxfmt, split tsconfig (`tsconfig.build.json` extends base; build sees
+only `src/`, typecheck covers tests), `clean` via rimraf, README (what +
+run/test), GitHub Actions CI (pnpm via `packageManager` as single source of
+truth, Node 24.14.0 pinned) — first run green on repo
+`github.com/lucassimao/relay` (branch: master). Design doc v0 written,
+reviewed over several rounds, and **approved**: Postgres, three tables
+(events / subscribers with `events` text-array interest column / deliveries
+with pending→delivered/failed states), ingest = single transaction (event +
+pending deliveries) then 202; 202 promises durable storage + ≤48h backoff
+attempts, NOT delivery; promise is to the producer. Deferred: retry policy
+details, idempotency, rate limits, late-subscriber backfill.
+
+**Recurring lesson this session:** guessed CLI flags (`--config`, `--cfg`)
+and copy-pasted YAML fossils (local action, `matrix` without strategy,
+`filter: backend`) each cost a broken run — check `--help`/docs first.
+
+**State of code:** CI green. At wrap-up, pending commit: README.md update,
+docs/design/v0.md, CURRICULUM.md checkboxes (M0 [x], M1 [~]), this journal
+entry. Lucas was told to commit these.
+
+**Open threads (M1 — Ingest):** stack decisions not yet made: HTTP server
+(framework vs node:http), Postgres access (driver/builder/ORM — must expose
+explicit transactions), local Postgres setup + reproducibility for
+colleagues/CI, schema/migrations approach, event validation contract.
+
+**Resume point:** Lucas answers the five M1 stack questions (one-sentence
+defense each), then starts building ingest. First suggested step: choose
+server + DB access, get local Postgres running.

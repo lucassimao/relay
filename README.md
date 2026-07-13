@@ -1,3 +1,10 @@
-This project aims to demo how a http server can correctly handle multiple clients sending 
-requests to then store them and process then later on and then report back to this clients 
-the result via webhooks.
+Relay
+
+a webhook delivery platform. Producers submit events over HTTP; subscribers receive them reliably, with retries, backoff, and a dead-letter queue. A hands-on systems project in TypeScript/Node
+
+How to run
+> pnpm dev
+
+How to test
+> pnpm test
+

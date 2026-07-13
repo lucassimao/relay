@@ -10,24 +10,24 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ---
 
-## [~] M0 — Foundations
+## [x] M0 — Foundations (completed 2026-07-13)
 
 **Goal:** a repo a senior colleague would call well-set-up, plus a v0
 architecture design doc.
 
 Acceptance criteria:
-- [ ] Git repository with sensible history (small, purposeful commits).
-- [ ] TypeScript project builds and type-checks with one command.
-- [ ] A test runner is wired up with at least one real passing test.
-- [ ] Lint/format runs locally and in CI; CI runs on every push and fails on
+- [x] Git repository with sensible history (small, purposeful commits).
+- [x] TypeScript project builds and type-checks with one command.
+- [x] A test runner is wired up with at least one real passing test.
+- [x] Lint/format runs locally and in CI; CI runs on every push and fails on
       broken build/tests.
-- [ ] A README stating what Relay is and how to run/test it.
-- [ ] **Design doc v0**: the overall architecture as Lucas currently imagines
+- [x] A README stating what Relay is and how to run/test it.
+- [x] **Design doc v0**: the overall architecture as Lucas currently imagines
       it — components, data flow from ingest to delivery, chosen datastore(s)
       and why, what is deliberately deferred. Reviewed by Claude before M1
       coding starts.
 
-## [ ] M1 — Ingest
+## [~] M1 — Ingest (started 2026-07-13)
 
 **Goal:** events can be submitted and are safe once acknowledged.
 
